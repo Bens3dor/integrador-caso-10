@@ -36,7 +36,7 @@ Cronometró:  *(Jesus Ortega y equipo)*
 
 ## 3. Revisión de código
 
-Revisó: ⏳ *(nombre y equipo que revisó el código)*
+Revisó:  *(Jesus Ortega JB)*
 
 | Revisión | Sí / No | Dónde (archivo y línea) | Commit de la corrección |
 |---|---|---|---|
