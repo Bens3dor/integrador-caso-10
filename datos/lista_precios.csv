@@ -1,19 +1,19 @@
 proveedor,producto,precio_base,unidad_base,actualizado
-proveedor_a,arroz,30.00,kg,2026-12-06 22:00
-proveedor_a,azucar,30.00,kg,2026-12-06 22:00
+proveedor_a,arroz,30.00,kg,2026-12-06 22:01
+proveedor_a,azucar,30.00,kg,2026-12-06 22:01
 proveedor_a,coca cola 600ml,18.00,pieza,2026-12-06 22:00
 proveedor_a,frijol,35.70,kg,2026-12-06 22:00
 proveedor_a,huevo,46.00,kg,2026-12-06 22:00
-proveedor_a,jamon,140.00,kg,2026-12-06 22:00
+proveedor_a,jamon,140.00,kg,2026-12-06 22:01
 proveedor_a,queso panela,120.00,kg,2026-12-06 22:00
-proveedor_b,arroz,28.89,kg,2026-12-06 22:00
-proveedor_b,azucar,29.00,kg,2026-12-06 22:00
-proveedor_b,bolillo,7.00,pieza,2026-12-06 22:00
+proveedor_b,arroz,28.89,kg,2026-12-06 22:01
+proveedor_b,azucar,29.00,kg,2026-12-06 22:01
+proveedor_b,bolillo,7.00,pieza,2026-12-06 22:01
 proveedor_b,coca cola 600ml,17.50,pieza,2026-12-06 22:00
 proveedor_b,frijol,33.33,kg,2026-12-06 22:00
-proveedor_b,huevo,46.67,kg,2026-12-06 22:00
-proveedor_b,jamon,144.00,kg,2026-12-06 22:00
-proveedor_b,queso panela,122.50,kg,2026-12-06 22:00
+proveedor_b,huevo,46.67,kg,2026-12-06 22:01
+proveedor_b,jamon,160.00,kg,2026-12-06 22:01
+proveedor_b,queso panela,122.50,kg,2026-12-06 22:01
 proveedor_c,aceite 1l,42.00,pieza,2026-12-06 21:55
 proveedor_c,arroz,27.50,kg,2026-12-06 21:55
 proveedor_c,azucar,27.00,kg,2026-12-06 21:55
