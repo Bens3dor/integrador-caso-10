@@ -41,8 +41,8 @@ Revisó: ⏳ *(nombre y equipo que revisó el código)*
 | Revisión | Sí / No | Dónde (archivo y línea) | Commit de la corrección |
 |---|---|---|---|
 | Hay lógica repetida en dos o más lugares | No. La limpieza de texto está en una sola función (`normalizar`) y la conversión en un solo método (`convertir_a_base`) | — | — |
-| Hay archivos o código que no se usan | Sí: los atributos `precio_original` y `unidad` de `PrecioProveedor` se guardaban pero nunca se leían | `flujo/comparar_precios.py`, clase `PrecioProveedor` (líneas 67 a 71) | ⏳ *(commit "Quita atributos que no se usan")* |
-| Las versiones del archivo coinciden con la ficha del stack | Sí, había un error: se fijó Python 3.12.10, que no existe para Ubuntu 26.04 y el flujo falló | `flujo/version-python.txt`, línea 1 | ⏳ *(commit "Corrige versión de Python…")* |
+| Hay archivos o código que no se usan | Sí: los atributos `precio_original` y `unidad` de `PrecioProveedor` se guardaban pero nunca se leían | `flujo/comparar_precios.py`, clase `PrecioProveedor` (líneas 67 a 71) | `194c4fc` |
+| Las versiones del archivo coinciden con la ficha del stack | Sí, había un error: se fijó Python 3.12.10, que no existe para Ubuntu 26.04 y el flujo falló | `flujo/version-python.txt`, línea 1 | `b4227fa` |
 | Hay páginas web, HTML o archivos de interfaz que el proyecto no pide | No | — | — |
 | Hay contraseñas o datos fijos escritos dentro del código | No hay contraseñas (están en GitHub Secrets). Los nombres de los 3 proveedores y el servidor de Gmail son constantes del caso; los proveedores están juntos al inicio del archivo | `flujo/comparar_precios.py`, líneas 29 y 265 | — |
 
@@ -51,4 +51,4 @@ Revisó: ⏳ *(nombre y equipo que revisó el código)*
 | Problema | Dónde | Corrección | Commit |
 |---|---|---|---|
 | El correo fallaba con `Connection unexpectedly closed`: el secreto `CORREO_CLAVE` tenía una contraseña equivocada (no era la contraseña de aplicación de Gmail) | Secreto `CORREO_CLAVE` | Se generó la contraseña de aplicación de Gmail y se reemplazó el secreto | — (no cambia el código) |
-| Los secretos podían traer espacios o saltos de línea al pegarlos | `flujo/comparar_precios.py`, método `Reporte.enviar()` | Se agregó `.strip()` y se quitan los espacios de la clave | ⏳ |
+| Los secretos podían traer espacios o saltos de línea al pegarlos | `flujo/comparar_precios.py`, método `Reporte.enviar()` | Se agregó `.strip()` y se quitan los espacios de la clave | `54fc23c` |
