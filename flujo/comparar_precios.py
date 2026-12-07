@@ -252,9 +252,11 @@ class Reporte:
 
     def enviar(self):
         """Manda el correo con Gmail. Los datos de acceso vienen de GitHub Secrets."""
-        remitente = os.environ.get("CORREO_REMITENTE")
-        clave = os.environ.get("CORREO_CLAVE")
-        destino = os.environ.get("CORREO_DUENO")
+                # .strip() quita espacios o saltos de línea que se pegan sin querer al
+        # guardar el secreto; a la clave también se le quitan los espacios internos.
+        remitente = os.environ.get("CORREO_REMITENTE", "").strip()
+        clave = os.environ.get("CORREO_CLAVE", "").replace(" ", "").strip()
+        destino = os.environ.get("CORREO_DUENO", "").strip()
         if not (remitente and clave and destino):
             raise RuntimeError("Faltan los secretos CORREO_REMITENTE, CORREO_CLAVE o CORREO_DUENO")
         mensaje = EmailMessage()
