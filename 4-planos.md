@@ -47,8 +47,6 @@ classDiagram
     class PrecioProveedor {
         +proveedor: str
         +producto: str
-        +precio_original: float
-        +unidad: str
         +precio_base: float
     }
     class Cambio {

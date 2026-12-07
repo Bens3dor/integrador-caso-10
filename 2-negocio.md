@@ -37,8 +37,14 @@ Fórmula del profesor: **tiempo que tarda hoy una operación × operaciones por 
 
 | Dato | Valor | Fuente |
 |---|---|---|
-| Tiempo de una operación a mano (comparar las 3 listas y actualizar) | ⏳ min | Cronómetro, Misión 7 |
+| Tiempo medido a mano para 5 registros | 15 min 28 s = 928 s | Cronómetro, Misión 7 |
+| Tiempo por registro | 928 ÷ 5 = 185.6 s | Cálculo |
+| **Tiempo de una operación** (los 22 precios del día) | 185.6 × 22 = 4,083 s ≈ **68 min** | Cálculo |
 | Operaciones por semana | 6 (lunes a sábado) | Supuesto del negocio |
-| **Ahorro por semana** | ⏳ × 6 = ⏳ min | |
+| Tiempo a mano por semana | 68 × 6 = **408 min ≈ 6.8 h** | Fórmula del profesor |
+| Tiempo automatizado por semana | 9 s × 6 = 54 s | Duración medida en *Actions* |
+| **Ahorro por semana** | **≈ 6.8 horas** de trabajo del dueño | |
 
-> Nota: el tiempo de una operación sale de la medición real de la Misión 7 (5 registros) escalada a los 22 precios del día: tiempo de 5 registros ÷ 5 × 22.
+Además del tiempo, a mano se equivocó en 2 de 5 decisiones (40 %), justo en los productos por pieza. Un error así hace que la distribuidora no note una subida de precio y venda con menos ganancia.
+
+> Supuesto: el tiempo por registro se mantiene igual para los 22 precios del día.

@@ -7,9 +7,11 @@ Cronometró: ⏳ *(nombre y equipo)*
 
 | Indicador | Antes (a mano) | Después (automatizado) | Cómo se midió |
 |---|---|---|---|
-| Tiempo por operación (comparar y actualizar 5 registros) | ⏳ min | ⏳ s | Cronómetro del celular; el automatizado, con la duración de la ejecución en *Actions* |
-| Errores (precios mal convertidos o cambios no detectados de 5) | ⏳ de 5 | ⏳ de 5 | Comparando contra los resultados correctos de `pruebas/dia2_cambios` |
-| **Propio del caso:** tiempo hasta que el dueño se entera de un cambio mayor al 5 % | ⏳ min | ⏳ min | Desde que se sube la lista hasta que llega el correo |
+| Tiempo por operación (comparar y decidir 5 registros) | 15 min 28 s (928 s) | 9 s (procesa los 22 precios de los 3 proveedores) | Cronómetro del celular; el automatizado, con la duración total de la ejecución de las 22:13 en *Actions* |
+| Errores (decisiones equivocadas de 5 registros) | 2 de 5 (huevo y queso panela) | 0 de 5 | Comparando contra los resultados correctos del correo de las 22:13 |
+| **Propio del caso:** errores en los productos que se venden por pieza (la restricción) | 2 de 2 | 0 de 2 | Los 2 registros por pieza (huevo y queso panela del proveedor B) fueron justo los que salieron mal a mano |
+
+**Lectura:** a mano, cada registro tomó en promedio 185.6 s (928 ÷ 5) y 40 % de las decisiones salieron mal; los errores se concentraron en los productos por pieza, que son los que requieren conversión. Automatizado, los 22 precios se procesan en 9 s sin errores.
 
 ## 2. Pruebas de cada requisito
 
@@ -28,7 +30,7 @@ Cronometró: ⏳ *(nombre y equipo)*
 | P11 | RF7 | `pruebas/dia1_normal` | "arroz: proveedor_c a $27.50 por kg" | Correo 22:11: "arroz: proveedor_c a $27.50 por kg" | ✅ |
 | P12 | RNF1 | Ejecución programada de las 7:00 a.m. con la computadora apagada | Ejecución `schedule` en verde en *Actions* | ⏳ | ⏳ |
 | P13 | RNF2 | Buscar la contraseña de aplicación en el repositorio | 0 resultados | ⏳ | ⏳ |
-| P14 | RNF3 | Cualquier ejecución | Duración total menor a 2 min | ⏳ *(duración en Actions)* | ⏳ |
+| P14 | RNF3 | Ejecución de las 22:13 | Duración total menor a 2 min | 9 s | ✅ |
 
 **Error de prueba propio:** al hacer las pruebas se subió por accidente la carpeta completa `dia2_cambios` dentro de `entrada/`. El programa la ignoró (solo lee `proveedor_a.csv`, `_b` y `_c`) y se borró la carpeta. Aprendizaje: cada commit en `entrada/` dispara el flujo, así que los 3 archivos de un día se suben juntos en un solo commit.
 
@@ -38,11 +40,11 @@ Revisó: ⏳ *(nombre y equipo que revisó el código)*
 
 | Revisión | Sí / No | Dónde (archivo y línea) | Commit de la corrección |
 |---|---|---|---|
-| Hay lógica repetida en dos o más lugares | ⏳ | | |
-| Hay archivos o código que no se usan | ⏳ | | |
+| Hay lógica repetida en dos o más lugares | No. La limpieza de texto está en una sola función (`normalizar`) y la conversión en un solo método (`convertir_a_base`) | — | — |
+| Hay archivos o código que no se usan | Sí: los atributos `precio_original` y `unidad` de `PrecioProveedor` se guardaban pero nunca se leían | `flujo/comparar_precios.py`, clase `PrecioProveedor` (líneas 67 a 71) | ⏳ *(commit "Quita atributos que no se usan")* |
 | Las versiones del archivo coinciden con la ficha del stack | Sí, había un error: se fijó Python 3.12.10, que no existe para Ubuntu 26.04 y el flujo falló | `flujo/version-python.txt`, línea 1 | ⏳ *(commit "Corrige versión de Python…")* |
-| Hay páginas web, HTML o archivos de interfaz que el proyecto no pide | ⏳ | | |
-| Hay contraseñas o datos fijos escritos dentro del código | ⏳ | | |
+| Hay páginas web, HTML o archivos de interfaz que el proyecto no pide | No | — | — |
+| Hay contraseñas o datos fijos escritos dentro del código | No hay contraseñas (están en GitHub Secrets). Los nombres de los 3 proveedores y el servidor de Gmail son constantes del caso; los proveedores están juntos al inicio del archivo | `flujo/comparar_precios.py`, líneas 29 y 265 | — |
 
 **Otras correcciones encontradas al probar:**
 
