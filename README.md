@@ -6,9 +6,9 @@
 
 **Cómo corre:** Python en GitHub Actions (en la nube). Se dispara solo a las 7:00 a.m., cuando se sube una lista nueva a `entrada/` o con el botón *Run workflow*.
 
-**Equipo:** Jesús Benjamin ⏳ *(apellidos)* · Ingeniería en Sistemas Computacionales, 5.º semestre · TecNM campus Matehuala · Fundamentos de Ingeniería de Software
+**Equipo:** Jesús Benjamin Ortega Moreno · Ingeniería en Sistemas Computacionales, 5.º semestre · TecNM campus Matehuala · Fundamentos de Ingeniería de Software
 
-**Video de 2 minutos:** ⏳ *(pegar liga)*
+**Video de 2 minutos:** https://drive.google.com/file/d/1V_MJ1T9X_tdqTPOR-cSAC4FMJGz5cmXy/view?usp=drive_link
 
 | Misión | Archivo |
 |---|---|
