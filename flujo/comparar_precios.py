@@ -64,11 +64,9 @@ class Producto:
 class PrecioProveedor:
     """Un renglón válido de la lista de un proveedor, ya convertido."""
 
-    def __init__(self, proveedor, producto, precio_original, unidad, precio_base):
+    def __init__(self, proveedor, producto, precio_base):
         self.proveedor = proveedor
         self.producto = producto
-        self.precio_original = precio_original
-        self.unidad = unidad
         self.precio_base = precio_base
 
 
@@ -150,7 +148,7 @@ def validar_fila(proveedor, fila, catalogo):
         raise ValueError(f"'{nombre}' trae una unidad no válida: '{unidad}'")
     producto = catalogo[nombre]
     precio_base = round(producto.convertir_a_base(precio, unidad), 2)
-    return PrecioProveedor(proveedor, nombre, precio, unidad, precio_base)
+    return PrecioProveedor(proveedor, nombre, precio_base)
 
 
 # ---------------------------------------------------------------------------
@@ -252,7 +250,7 @@ class Reporte:
 
     def enviar(self):
         """Manda el correo con Gmail. Los datos de acceso vienen de GitHub Secrets."""
-                # .strip() quita espacios o saltos de línea que se pegan sin querer al
+        # .strip() quita espacios o saltos de línea que se pegan sin querer al
         # guardar el secreto; a la clave también se le quitan los espacios internos.
         remitente = os.environ.get("CORREO_REMITENTE", "").strip()
         clave = os.environ.get("CORREO_CLAVE", "").replace(" ", "").strip()
