@@ -3,7 +3,7 @@
 ## 1. Indicadores antes y después
 
 **Prueba manual:** una persona compara a mano 5 registros (arroz, huevo y queso panela del proveedor B, por pieza, contra los del proveedor A, por kilo) con calculadora: convierte a precio por kilo, compara contra el precio anterior, decide si cambió más del 5 % y lo anota. Otra persona cronometra.
-Cronometró: ⏳ *(nombre y equipo)*
+Cronometró:  *(Jesus Ortega y equipo)*
 
 | Indicador | Antes (a mano) | Después (automatizado) | Cómo se midió |
 |---|---|---|---|
