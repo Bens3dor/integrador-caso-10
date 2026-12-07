@@ -28,8 +28,8 @@ Cronometró: ⏳ *(nombre y equipo)*
 | P9 | RF5 | Cualquier ejecución con cambios | Commit de `github-actions[bot]` en `datos/lista_precios.csv` | ⏳ *(revisar historial del archivo)* | ⏳ |
 | P10 | RF6 | Cualquier ejecución | Correo recibido por el dueño | Correos recibidos a las 21:55, 22:00, 22:01, 22:11 y 22:13 | ✅ |
 | P11 | RF7 | `pruebas/dia1_normal` | "arroz: proveedor_c a $27.50 por kg" | Correo 22:11: "arroz: proveedor_c a $27.50 por kg" | ✅ |
-| P12 | RNF1 | Ejecución programada de las 7:00 a.m. con la computadora apagada | Ejecución `schedule` en verde en *Actions* | ⏳ | ⏳ |
-| P13 | RNF2 | Buscar la contraseña de aplicación en el repositorio | 0 resultados | ⏳ | ⏳ |
+| P12 | RNF1 | Ejecución programada de las 7:00 a.m. con la computadora apagada | Ejecución `schedule` en verde en *Actions* | 15seg | ✅ |
+| P13 | RNF2 | Buscar la contraseña de aplicación en el repositorio | 0 resultados | 70seg | ✅ |
 | P14 | RNF3 | Ejecución de las 22:13 | Duración total menor a 2 min | 9 s | ✅ |
 
 **Error de prueba propio:** al hacer las pruebas se subió por accidente la carpeta completa `dia2_cambios` dentro de `entrada/`. El programa la ignoró (solo lee `proveedor_a.csv`, `_b` y `_c`) y se borró la carpeta. Aprendizaje: cada commit en `entrada/` dispara el flujo, así que los 3 archivos de un día se suben juntos en un solo commit.
