@@ -1,0 +1,42 @@
+# Flujo de GitHub Actions: corre el comparador de precios en los servidores de GitHub.
+name: Comparar precios de proveedores
+
+on:
+  schedule:
+    - cron: "0 13 * * *"        # Todos los días 13:00 UTC = 7:00 a.m. en México
+  push:
+    paths:
+      - "entrada/**"            # Cuando llega (se sube) una lista nueva de un proveedor
+  workflow_dispatch:            # Botón "Run workflow" para la demostración
+
+permissions:
+  contents: write               # Necesario para guardar la lista actualizada con un commit
+
+jobs:
+  comparar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 1. Descargar el repositorio
+        uses: actions/checkout@v5
+
+      - name: 2. Instalar Python (versión fijada en flujo/version-python.txt)
+        uses: actions/setup-python@v6
+        with:
+          python-version-file: flujo/version-python.txt
+
+      - name: 3. Comparar precios y avisar al dueño
+        env:
+          UMBRAL_PORCENTAJE: "5"
+          CORREO_REMITENTE: ${{ secrets.CORREO_REMITENTE }}
+          CORREO_CLAVE: ${{ secrets.CORREO_CLAVE }}
+          CORREO_DUENO: ${{ secrets.CORREO_DUENO }}
+        run: python flujo/comparar_precios.py
+
+      - name: 4. Guardar la lista maestra actualizada en el repositorio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add datos/lista_precios.csv
+          git diff --cached --quiet || git commit -m "Lista de precios actualizada automáticamente"
+          git pull --rebase
+          git push
