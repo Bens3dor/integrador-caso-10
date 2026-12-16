@@ -255,6 +255,19 @@ class Reporte:
         self.mejores = {}
         self.historicos = {}       # productos sin precio vigente hoy
 
+    @staticmethod
+    def texto_porcentaje(porcentaje):
+        """Redondea el porcentaje SOLO para mostrarlo en el correo.
+
+        Normalmente con 2 decimales (+7.14). Si al redondear parecería
+        exactamente el umbral sin serlo (5.005 % se vería como +5.00), se
+        muestran 3 decimales (+5.005) para que el dueño entienda la alerta.
+        """
+        texto = f"{porcentaje:+.2f}"
+        if abs(Decimal(texto)) == UMBRAL and abs(porcentaje) != UMBRAL:
+            texto = f"{porcentaje:+.3f}"
+        return texto
+
     def asunto(self):
         return (f"Precios de proveedores {self.fecha}: {len(self.alertas)} cambio(s) "
                 f"mayor(es) al {UMBRAL:g} %, {len(self.errores)} error(es)")
@@ -264,13 +277,13 @@ class Reporte:
         lineas.append(f"CAMBIOS MAYORES AL {UMBRAL:g} % ({len(self.alertas)}):")
         for c in self.alertas:
             flecha = "SUBIÓ" if c.porcentaje > 0 else "BAJÓ"
-            lineas.append(f"  - {c.producto} ({c.proveedor}): {flecha} {c.porcentaje:+.2f} % "
+            lineas.append(f"  - {c.producto} ({c.proveedor}): {flecha} {self.texto_porcentaje(c.porcentaje)} % "
                           f"de ${c.anterior:.2f} a ${c.nuevo:.2f} por {c.unidad_base}")
         if not self.alertas:
             lineas.append("  (ninguno)")
         lineas += ["", f"Cambios menores o iguales al {UMBRAL:g} %: {len(self.cambios_menores)}"]
         for c in self.cambios_menores:
-            lineas.append(f"  - {c.producto} ({c.proveedor}): {c.porcentaje:+.2f} %")
+            lineas.append(f"  - {c.producto} ({c.proveedor}): {self.texto_porcentaje(c.porcentaje)} %")
         lineas += ["", f"Precios registrados por primera vez: {self.nuevos}", ""]
         lineas.append(f"ERRORES EN LAS LISTAS ({len(self.errores)}) - estas filas NO se aplicaron:")
         for e in self.errores:
