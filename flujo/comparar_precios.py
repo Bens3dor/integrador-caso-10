@@ -209,14 +209,37 @@ class ListaMaestra:
             for clave in sorted(self.precios):
                 escritor.writerow(self.precios[clave])
 
-    def mejor_proveedor(self):
-        """Cambio pedido por el cliente: el proveedor más barato por producto."""
+    def mejor_proveedor(self, vigentes):
+        """Cambio pedido por el cliente: el proveedor más barato por producto.
+
+        Solo compara los precios VIGENTES: los que llegaron válidos en esta
+        ejecución (vigentes = conjunto de claves (proveedor, producto)).
+        Un precio guardado de otro día (porque hoy la fila traía error o el
+        proveedor no lo mandó) ya no se recomienda como si fuera de hoy.
+        """
         mejores = {}
-        for fila in self.precios.values():
+        for clave in vigentes:
+            fila = self.precios[clave]
             actual = mejores.get(fila["producto"])
             if actual is None or float(fila["precio_base"]) < float(actual["precio_base"]):
                 mejores[fila["producto"]] = fila
         return mejores
+
+    def sin_precio_vigente(self, vigentes):
+        """Productos que hoy no tienen ningún precio vigente.
+
+        Para cada uno devuelve su último precio guardado (el más reciente),
+        que se muestra en el reporte marcado como HISTÓRICO, no como de hoy.
+        """
+        con_vigente = {producto for (_, producto) in vigentes}
+        historicos = {}
+        for clave, fila in self.precios.items():
+            if clave in vigentes or fila["producto"] in con_vigente:
+                continue
+            actual = historicos.get(fila["producto"])
+            if actual is None or fila["actualizado"] > actual["actualizado"]:
+                historicos[fila["producto"]] = fila
+        return historicos
 
 
 # ---------------------------------------------------------------------------
@@ -230,6 +253,7 @@ class Reporte:
         self.nuevos = 0
         self.errores = []
         self.mejores = {}
+        self.historicos = {}       # productos sin precio vigente hoy
 
     def asunto(self):
         return (f"Precios de proveedores {self.fecha}: {len(self.alertas)} cambio(s) "
@@ -253,11 +277,21 @@ class Reporte:
             lineas.append(f"  - {e}")
         if not self.errores:
             lineas.append("  (ninguno)")
-        lineas += ["", "PROVEEDOR MÁS BARATO HOY (precio por unidad base):"]
+        lineas += ["", "PROVEEDOR MÁS BARATO HOY (solo precios válidos recibidos hoy, "
+                       "por unidad base):"]
         for producto in sorted(self.mejores):
             fila = self.mejores[producto]
             lineas.append(f"  - {producto}: {fila['proveedor']} a ${fila['precio_base']} "
                           f"por {fila['unidad_base']}")
+        if not self.mejores:
+            lineas.append("  (ninguno: hoy no llegó ningún precio válido)")
+        if self.historicos:
+            lineas += ["", "SIN PRECIO VÁLIDO HOY (último precio conocido, HISTÓRICO, "
+                           "no se recomienda):"]
+            for producto in sorted(self.historicos):
+                fila = self.historicos[producto]
+                lineas.append(f"  - {producto}: {fila['proveedor']} a ${fila['precio_base']} "
+                              f"por {fila['unidad_base']} (del {fila['actualizado']})")
         return "\n".join(lineas)
 
     def enviar(self):
@@ -287,9 +321,11 @@ def main():
     catalogo = leer_catalogo(ARCHIVO_CATALOGO)
     lista = ListaMaestra(ARCHIVO_LISTA)
     reporte = Reporte(fecha)
+    vigentes = set()       # (proveedor, producto) que llegaron válidos HOY
 
     for proveedor in PROVEEDORES:
         for precio in leer_proveedor(proveedor, catalogo, reporte.errores):
+            vigentes.add((precio.proveedor, precio.producto))
             if lista.es_nuevo(precio):
                 reporte.nuevos += 1
             else:
@@ -300,7 +336,8 @@ def main():
                     reporte.cambios_menores.append(cambio)
             lista.actualizar(precio, catalogo, fecha)
 
-    reporte.mejores = lista.mejor_proveedor()
+    reporte.mejores = lista.mejor_proveedor(vigentes)
+    reporte.historicos = lista.sin_precio_vigente(vigentes)
     print(reporte.asunto())
     print(reporte.armar_texto())
 
