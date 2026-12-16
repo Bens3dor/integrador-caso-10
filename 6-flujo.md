@@ -63,4 +63,4 @@ Al subir los archivos, el flujo se dispara solo (disparador `push`). Resultados 
 
 ## Video
 
-[Video de 2 minutos](https://drive.google.com/file/d/1V_MJ1T9X_tdqTPOR-cSAC4FMJGz5cmXy/view?usp=drive_link): se muestra el disparo, no se toca nada y se enseña el correo y la lista actualizada.
+[Video de 2 minutos]([https://drive.google.com/file/d/1V_MJ1T9X_tdqTPOR-cSAC4FMJGz5cmXy/view?usp=drive_link](https://drive.google.com/file/d/1V_MJ1T9X_tdqTPOR-cSAC4FMJGz5cmXy/view?usp=sharing)): se muestra el disparo, no se toca nada y se enseña el correo y la lista actualizada.
