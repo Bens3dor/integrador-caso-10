@@ -1,8 +1,8 @@
 producto,precio,unidad
-arroz,30.00,kg
-frijol,34.00,kg
-azucar,30.00,kg
-huevo,46.00,kg
-queso panela,120.00,kg
-jamon,200.00,kg
+arroz,28.50,kg
+frijol,35.70,kg
+azucar,nan,kg
+huevo,inf,kg
+queso panela,1e309,kg
+jamon,210.01,kg
 coca cola 600ml,18.00,pieza
