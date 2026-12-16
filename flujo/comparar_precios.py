@@ -15,6 +15,7 @@ import os
 import smtplib
 import sys
 from datetime import datetime
+from decimal import Decimal
 from email.message import EmailMessage
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -27,7 +28,7 @@ CARPETA_ENTRADA = RAIZ / "entrada"                 # listas de los proveedores
 ARCHIVO_CATALOGO = RAIZ / "datos" / "catalogo.csv"
 ARCHIVO_LISTA = RAIZ / "datos" / "lista_precios.csv"
 PROVEEDORES = ["proveedor_a", "proveedor_b", "proveedor_c"]
-UMBRAL = float(os.environ.get("UMBRAL_PORCENTAJE", "5"))   # % de cambio
+UMBRAL = Decimal(os.environ.get("UMBRAL_PORCENTAJE", "5"))  # % de cambio (decimal exacto)
 ZONA = ZoneInfo("America/Mexico_City")
 
 
@@ -79,11 +80,18 @@ class Cambio:
         self.anterior = anterior
         self.nuevo = nuevo
         self.unidad_base = unidad_base
-        self.porcentaje = round((nuevo - anterior) / anterior * 100, 2)
+        # Se calcula con Decimal (aritmética decimal exacta) y SIN redondear.
+        # Con float, 34.00 -> 35.70 daría 5.000000000000009 % y el frijol
+        # saldría como alerta; con round(), 200.00 -> 210.01 (5.005 %) quedaría
+        # en 5.00 % y NO saldría como alerta. El redondeo solo se hace al
+        # mostrar el porcentaje en el correo (ver Reporte.armar_texto).
+        dec_anterior = Decimal(str(anterior))
+        dec_nuevo = Decimal(str(nuevo))
+        self.porcentaje = (dec_nuevo - dec_anterior) / dec_anterior * 100
 
     def es_alerta(self, umbral):
         """True si el cambio es MAYOR al umbral (5 % exacto no es alerta)."""
-        return abs(self.porcentaje) > umbral
+        return abs(self.porcentaje) > Decimal(str(umbral))
 
 
 # ---------------------------------------------------------------------------
