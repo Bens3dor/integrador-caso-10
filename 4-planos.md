@@ -55,7 +55,7 @@ classDiagram
         +anterior: float
         +nuevo: float
         +unidad_base: str
-        +porcentaje: float
+        +porcentaje: Decimal
         +es_alerta(umbral) bool
     }
     class ListaMaestra {
@@ -65,7 +65,8 @@ classDiagram
         +es_nuevo(precio) bool
         +actualizar(precio, catalogo, fecha)
         +guardar()
-        +mejor_proveedor() dict
+        +mejor_proveedor(vigentes) dict
+        +sin_precio_vigente(vigentes) dict
     }
     class Reporte {
         +fecha: str
@@ -74,6 +75,8 @@ classDiagram
         +nuevos: int
         +errores: list
         +mejores: dict
+        +historicos: dict
+        +texto_porcentaje(porcentaje) str
         +asunto() str
         +armar_texto() str
         +enviar()
