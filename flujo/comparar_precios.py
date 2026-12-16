@@ -11,6 +11,7 @@ Solo usa la biblioteca estándar de Python (no hay que instalar nada).
 """
 
 import csv
+import math
 import os
 import smtplib
 import sys
@@ -149,6 +150,9 @@ def validar_fila(proveedor, fila, catalogo):
         precio = float(texto_precio)
     except ValueError:
         raise ValueError(f"'{nombre}' trae un precio que no es número: '{texto_precio}'")
+    # float() también acepta "nan", "inf" o "1e309" (infinito): no son precios.
+    if not math.isfinite(precio):
+        raise ValueError(f"'{nombre}' trae un precio que no es un número finito: '{texto_precio}'")
     if precio <= 0:
         raise ValueError(f"'{nombre}' trae un precio menor o igual a cero: {precio}")
     unidad = normalizar(fila.get("unidad"))
