@@ -33,9 +33,11 @@ Versiones tomadas del registro (*log*) de la ejecución en *Actions*, no copiada
 | actions/setup-python | Librería | v6 (fijada en `precios.yml`) | Instala la versión exacta de Python | Usar el Python que traiga el servidor: la versión podría cambiar sin aviso |
 | csv (biblioteca estándar) | Librería | Incluida en Python 3.14.10 | Lee y escribe los archivos CSV | pandas: es más pesada y hay que instalarla; no la necesito |
 | smtplib y email (biblioteca estándar) | Librería | Incluidas en Python 3.14.10 | Arma y envía el correo al dueño | Bot de Telegram: requiere crear un bot y el dueño ya usa correo |
+| decimal (biblioteca estándar) | Librería | Incluida en Python 3.14.10 | Calcula el porcentaje de cambio con aritmética decimal exacta, para decidir sin errores de redondeo si supera el 5 % | float: 34.00 → 35.70 da 5.000000000000009 % y marcaría como alerta un cambio de 5 % exacto |
+| math (biblioteca estándar) | Librería | Incluida en Python 3.14.10 | `math.isfinite()` rechaza precios `nan` o `inf`, que `float()` sí acepta | Comparar el texto contra "nan" o "inf": no detecta variantes como "1e309" |
 | zoneinfo (biblioteca estándar) | Librería | Incluida en Python 3.14.10 | Pone la fecha y hora de México en el reporte | Hora UTC del servidor: confundiría al dueño |
 | Gmail (SMTP) | Servicio o API | smtp.gmail.com, puerto 465 | Entrega el correo al dueño | Outlook: no tengo cuenta configurada |
-| Git | Herramienta sin código | ⏳ *(ver log del paso "1. Descargar el repositorio", línea "git version")* | Guarda la lista actualizada con un commit automático | Google Sheets: agregaría otro servicio y otra credencial |
+| Git | Herramienta sin código | 2.56.1 (registro del paso "1. Descargar el repositorio", línea `git version 2.56.1`) | Guarda la lista actualizada con un commit automático | Google Sheets: agregaría otro servicio y otra credencial |
 | CSV | Formato de datos | — | Listas de proveedores, catálogo y lista maestra | Excel (.xlsx): necesitaría la librería openpyxl |
 | YAML | Formato de datos | — | Archivo `precios.yml` que define el flujo de Actions | — (es el formato que exige GitHub Actions) |
 
